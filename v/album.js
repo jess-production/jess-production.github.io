@@ -23,7 +23,7 @@
     hero.addEventListener('playing', () => { hero.classList.add('live'); hold.hidden = false; }, { once: true });
     const face = () => { hold.innerHTML = hero.paused ? pic.go : pic.stop; hold.setAttribute('aria-label', hero.paused ? 'Продолжить видео' : 'Остановить видео'); };
     hero.addEventListener('play', face); hero.addEventListener('pause', face);
-    hold.onclick = () => { user = !hero.paused; hero.paused ? hero.play() : hero.pause(); };
+    hold.onclick = () => { user = !hero.paused; hero.paused ? hero.play().catch(() => {}) : hero.pause(); };
     const tick = () => {
       if (seen && !hero.paused) {
         const t = hero.currentTime;
