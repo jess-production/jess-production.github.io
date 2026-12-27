@@ -57,7 +57,26 @@
       v.tabIndex = -1;
       v.setAttribute('aria-label', name);
       const wide = this.poster.dataset.wide;
-      v.src = wide && matchMedia('(min-width:760px)').matches ? wide : this.poster.getAttribute('href');
+      const full = wide && matchMedia('(min-width:760px)').matches ? wide : this.poster.getAttribute('href');
+      // Лёгкая копия: сразу на телефоне, на компьютере только если фильм запинается
+      const lite = this.poster.dataset.lite;
+      const small = lite && (matchMedia('(max-width:759px),(max-height:500px)').matches || navigator.connection?.saveData);
+      v.src = small ? lite : full;
+      if (lite && !small) {
+        let wait = 0;
+        const swap = () => {
+          if (this.v !== v || v.readyState > 2 || v.dataset.lite) return;
+          const at = v.currentTime || this.want || 0, go = !v.paused;
+          v.dataset.lite = 1;
+          v.src = lite;
+          v.addEventListener('loadedmetadata', () => { v.currentTime = at; }, { once: true });
+          if (go) v.play().catch(() => {});
+        };
+        const watch = ms => { clearTimeout(wait); wait = setTimeout(swap, ms); };
+        v.addEventListener('waiting', () => watch(v.currentTime > .3 ? 900 : 3000));
+        v.addEventListener('playing', () => clearTimeout(wait));
+        watch(3000);
+      }
       const b = this.bar = document.createElement('div');
       b.className = 'bar';
       b.innerHTML = `<button type="button" class="pp"></button><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Перемотка" disabled><output aria-hidden="true"></output><button type="button" class="snd"></button><button type="button" class="fs" aria-label="На весь экран">${icon.full}</button>`;
