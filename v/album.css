@@ -21,11 +21,11 @@ h3{font-size:clamp(21px,1.6vw,26px)}
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--bk);color:var(--fgd);display:flex;flex-direction:column;justify-content:flex-end}
 .back{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 video.back{opacity:0}video.back.live{opacity:1}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0c0c0c80,#0c0c0c00 20%),linear-gradient(#0c0c0c00 46%,#0c0c0c99 74%,#0c0c0ce0)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0c0c0c80,#0c0c0c00 20%),radial-gradient(46% 38% at 8% 84%,#0c0c0c8c,#0c0c0c00),linear-gradient(#0c0c0c00 60%,#0c0c0c8c 83%,#0c0c0cd9)}
 .hero>div,.hero>nav,.hold{position:relative;z-index:1}
 .hello{padding:0 var(--pad) clamp(28px,5vh,52px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
-h1{font:400 clamp(52px,7.3vw,140px)/.98 Titr,serif;font-stretch:78%;letter-spacing:-.012em;margin-left:-.03em}
-.role{font-size:clamp(19px,1.6vw,27px);margin-top:.75em}
+h1{font:500 clamp(30px,2.5vw,48px)/1.05 Titr,serif;font-stretch:88%}
+.role{font-size:clamp(17px,1.25vw,23px);margin-top:7px}
 .btn{padding:16px 30px 17px;white-space:nowrap;margin-bottom:2px}
 .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:0 var(--gap);padding:0 var(--pad) 26px}
 .doors a{display:block;padding:0 0 6px;color:var(--softd);transition:color .3s}
@@ -100,8 +100,8 @@ h1{font:400 clamp(52px,7.3vw,140px)/.98 Titr,serif;font-stretch:78%;letter-spaci
 @media(max-width:1000px) and (orientation:portrait),(max-width:759px){
   body{font-size:17px}
   .write{padding-block:12px 13px}.top{height:64px}.me svg{height:48px}
-  .hello{display:block;padding-bottom:30px}h1{font-size:min(17.4vw,128px);line-height:1}.role{margin:16px 0 24px}.btn{display:inline-block}
-  .hero::after{background:linear-gradient(#0c0c0c8c,#0c0c0c00 18%),linear-gradient(#0c0c0c00 36%,#0c0c0cc7 66%,#0c0c0ceb)}
+  .hello{display:block;padding-bottom:30px}h1{font-size:clamp(26px,7vw,46px)}.role{font-size:clamp(16px,2.6vw,20px);margin:7px 0 20px}.btn{display:inline-block}
+  .hero::after{background:linear-gradient(#0c0c0c8c,#0c0c0c00 18%),linear-gradient(#0c0c0c00 52%,#0c0c0cb3 76%,#0c0c0ce6)}
   .doors{padding-bottom:14px}.doors b{font-size:17px}.doors span{display:none}.doors i{margin-bottom:12px}.doors a{padding-bottom:14px}
   .hold{top:auto;bottom:98px}
   .hall .film,.hall .film.w{grid-template:"s" auto "t" auto "h" auto/1fr;padding:0 0 40px;gap:14px;align-content:start}
@@ -130,7 +130,7 @@ h1{font:400 clamp(52px,7.3vw,140px)/.98 Titr,serif;font-stretch:78%;letter-spaci
 /* телефон боком */
 @media(max-height:500px) and (orientation:landscape){
   .top,.hello,.doors,.intro,.group>h2,.kak>h2,.end>div,.hall .film,.rail{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
-  .top{height:56px}.me svg{height:44px}.hero{min-height:100svh}.hello{padding-bottom:18px}h1{font-size:52px}.role{margin-top:8px;font-size:17px}.btn{padding:12px 24px 13px}
+  .top{height:56px}.me svg{height:44px}.hero{min-height:100svh}.hello{padding-bottom:18px}h1{font-size:28px}.role{margin-top:4px;font-size:16px}.btn{padding:12px 24px 13px}
   .doors{padding-bottom:10px}.doors span{display:none}.doors b{font-size:17px}.doors i{margin-bottom:8px}.hold{top:56px}
   .rail{height:48px}.hall .film{--h:calc(100dvh - 60px);min-height:0;align-items:start;padding-bottom:12px}
   .hall .w .screen{width:min(100%,calc((100dvh - 60px)*1.7778))}
