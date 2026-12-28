@@ -107,7 +107,7 @@ a.work:focus-visible{outline-offset:-6px;outline-color:#fff}
 .vd u{display:inline-block;width:35.4375px;height:63px;background:url(k/thumbs.webp) calc(var(--i)*-35.4375px) 0/1240.3125px 63px}.vd i::after{content:"";position:absolute;inset:0;box-shadow:inset 1px 0 #161616,inset 0 2px #4d8482}
 .mu{height:51px;background:#2b4a40;border-radius:2px;margin-top:1px}.mu svg{display:block;width:100%;height:100%;fill:#8fc0ac}
 .head-line{position:absolute;top:22px;bottom:0;left:0;width:1px;background:#fff;pointer-events:none;will-change:transform}.head-line::before{content:"";position:absolute;top:-6px;left:-4.5px;width:10px;height:10px;background:#fff;clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)}
-.intro{align-items:first baseline}.intro h2{font-size:clamp(22px,1.9vw,33px)}.intro p,.under p,.step p{text-wrap:pretty}
+.intro{align-items:first baseline}.intro h2{font-size:clamp(22px,1.9vw,33px)}.one-line{white-space:nowrap}.intro p,.under p,.step p{text-wrap:pretty}
 /* связь */
 .end{background:var(--bk);color:var(--fgd);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0 var(--pad);overflow:hidden}
 .end>img{display:block;height:clamp(480px,76svh,820px);width:auto}
