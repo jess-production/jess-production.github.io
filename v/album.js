@@ -128,35 +128,39 @@
   addEventListener('resize', () => place(reel ? reel.currentTime : 0));
   paint(); place(0);
 
-  // Виды съёмки: строка закреплена сверху, текущий вид подчёркнут. Пока страница едет к выбранному виду, отмечен сразу он
-  const bar = $('.kinds'), tabs = $$('.kinds a'), parts = tabs.map(t => $(t.getAttribute('href')));
-  let here = -1, jump = 0, slide = 0;
-  // строку двигаем сами: встроенная плавная прокрутка строки сбивала бы прокрутку страницы при быстрых нажатиях
-  const glide = to => {
-    cancelAnimationFrame(slide);
-    const x = bar.scrollLeft, d = Math.max(0, Math.min(to, bar.scrollWidth - bar.clientWidth)) - x, t0 = performance.now();
-    if (Math.abs(d) < 1) return;
-    const step = t => { const p = calm ? 1 : Math.min(1, Math.max(0, (t - t0) / 280)); bar.scrollLeft = x + d * (1 - (1 - p) ** 3); if (p < 1) slide = requestAnimationFrame(step); };
-    slide = requestAnimationFrame(step);
-  };
-  bar.addEventListener('pointerdown', () => cancelAnimationFrame(slide));
-  const mark = i => {
-    if (i === here) return;
-    here = i;
-    tabs.forEach((t, k) => k === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'));
-    glide(tabs[i].offsetLeft - (bar.clientWidth - tabs[i].offsetWidth) / 2);
-  };
-  const spot = () => { const line = bar.getBoundingClientRect().bottom + 120; mark(Math.max(0, parts.findLastIndex(p => p.getBoundingClientRect().top < line))); };
-  const land = ms => { clearTimeout(jump); jump = setTimeout(() => { jump = 0; spot(); }, ms); };
-  // к виду едем сами: переход по якорю браузер пропускает, если страница ещё едет к предыдущему
-  tabs.forEach((t, i) => t.addEventListener('click', e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault();
-    land(600); document.body.classList.add('off'); mark(i);
-    history.replaceState(history.state, '', t.getAttribute('href'));
-    scrollTo({ top: parts[i].getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(parts[i]).scrollMarginTop) });
-    if (keys) { parts[i].tabIndex = -1; parts[i].focus({ preventScroll: true }); }
-  }));
+  // Виды анимации и съёмки: строка закреплена сверху, текущий вид подчёркнут. Пока страница едет к выбранному виду, отмечен сразу он
+  let jump = 0;
+  const rows = $$('.kinds').map(bar => {
+    const tabs = [...bar.children], parts = tabs.map(t => $(t.getAttribute('href')));
+    let here = -1, slide = 0;
+    // строку двигаем сами: встроенная плавная прокрутка строки сбивала бы прокрутку страницы при быстрых нажатиях
+    const glide = to => {
+      cancelAnimationFrame(slide);
+      const x = bar.scrollLeft, d = Math.max(0, Math.min(to, bar.scrollWidth - bar.clientWidth)) - x, t0 = performance.now();
+      if (Math.abs(d) < 1) return;
+      const step = t => { const p = calm ? 1 : Math.min(1, Math.max(0, (t - t0) / 280)); bar.scrollLeft = x + d * (1 - (1 - p) ** 3); if (p < 1) slide = requestAnimationFrame(step); };
+      slide = requestAnimationFrame(step);
+    };
+    bar.addEventListener('pointerdown', () => cancelAnimationFrame(slide));
+    const mark = i => {
+      if (i === here) return;
+      here = i;
+      tabs.forEach((t, k) => k === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'));
+      glide(tabs[i].offsetLeft - (bar.clientWidth - tabs[i].offsetWidth) / 2);
+    };
+    // к виду едем сами: переход по якорю браузер пропускает, если страница ещё едет к предыдущему
+    tabs.forEach((t, i) => t.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      land(600); document.body.classList.add('off'); mark(i);
+      history.replaceState(history.state, '', t.getAttribute('href'));
+      scrollTo({ top: parts[i].getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(parts[i]).scrollMarginTop) });
+      if (keys) { parts[i].tabIndex = -1; parts[i].focus({ preventScroll: true }); }
+    }));
+    return () => { const line = bar.getBoundingClientRect().bottom + 120; mark(Math.max(0, parts.findLastIndex(p => p.getBoundingClientRect().top < line))); };
+  });
+  const spot = () => rows.forEach(f => f());
+  function land(ms) { clearTimeout(jump); jump = setTimeout(() => { jump = 0; spot(); }, ms); }
   spot();
 
   // Шапка уходит при прокрутке вниз и возвращается при прокрутке вверх
