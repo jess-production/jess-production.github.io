@@ -11,7 +11,7 @@ h3{font-size:clamp(21px,1.6vw,26px)}
 .top{position:fixed;inset:0 0 auto;z-index:5;height:72px;padding:0 var(--pad);display:flex;align-items:center;gap:36px;font-size:16px;color:var(--fgd);transition:background-color .3s,color .3s,transform .35s}
 .past .top{background:var(--paper);color:var(--ink)}
 .off .top:not(:focus-within){transform:translateY(-100%)}
-.me{white-space:nowrap;font:500 24px/1 Titr,serif;font-stretch:80%;opacity:0;visibility:hidden;transition:opacity .3s}.past .me{opacity:1;visibility:visible}
+.me{flex:none}.me svg{display:block;height:52px;width:auto;fill:currentColor}
 .top nav{margin-left:auto;display:flex;gap:36px}.top nav a{padding:12px 0}
 @media(hover:hover){.top nav a:hover,.links a:hover,.rail button:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}}
 .write,.btn{white-space:nowrap;padding:11px 24px 12px;border-radius:var(--r);line-height:1.2;background:var(--fgd);color:var(--ink);transition:background-color .2s,color .2s}
@@ -99,8 +99,8 @@ h1{font:400 clamp(52px,7.3vw,140px)/.98 Titr,serif;font-stretch:78%;letter-spaci
 }
 @media(max-width:1000px) and (orientation:portrait),(max-width:759px){
   body{font-size:17px}
-  .write{padding-block:12px 13px}.top{height:64px}.me{font-size:21px}
-  .hello{display:block;padding-bottom:30px}h1{font-size:min(17.4vw,128px);line-height:.94}.role{margin:16px 0 24px}.btn{display:inline-block}
+  .write{padding-block:12px 13px}.top{height:64px}.me svg{height:48px}
+  .hello{display:block;padding-bottom:30px}h1{font-size:min(17.4vw,128px);line-height:1}.role{margin:16px 0 24px}.btn{display:inline-block}
   .hero::after{background:linear-gradient(#0c0c0c8c,#0c0c0c00 18%),linear-gradient(#0c0c0c00 36%,#0c0c0cc7 66%,#0c0c0ceb)}
   .doors{padding-bottom:14px}.doors b{font-size:17px}.doors span{display:none}.doors i{margin-bottom:12px}.doors a{padding-bottom:14px}
   .hold{top:auto;bottom:98px}
@@ -130,7 +130,7 @@ h1{font:400 clamp(52px,7.3vw,140px)/.98 Titr,serif;font-stretch:78%;letter-spaci
 /* телефон боком */
 @media(max-height:500px) and (orientation:landscape){
   .top,.hello,.doors,.intro,.group>h2,.kak>h2,.end>div,.hall .film,.rail{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
-  .top{height:56px}.hero{min-height:100svh}.hello{padding-bottom:18px}h1{font-size:52px}.role{margin-top:8px;font-size:17px}.btn{padding:12px 24px 13px}
+  .top{height:56px}.me svg{height:44px}.hero{min-height:100svh}.hello{padding-bottom:18px}h1{font-size:52px}.role{margin-top:8px;font-size:17px}.btn{padding:12px 24px 13px}
   .doors{padding-bottom:10px}.doors span{display:none}.doors b{font-size:17px}.doors i{margin-bottom:8px}.hold{top:56px}
   .rail{height:48px}.hall .film{--h:calc(100dvh - 60px);min-height:0;align-items:start;padding-bottom:12px}
   .hall .w .screen{width:min(100%,calc((100dvh - 60px)*1.7778))}
